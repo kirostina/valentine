@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Валентинка 💕</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #ff4d88;
+    }
+
+    #yes {
+      font-size: 22px;
+      padding: 18px 40px;
+      border-radius: 999px;
+      border: none;
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+      margin-right: 20px;
+    }
+
+    #no {
+      position: absolute;
+      font-size: 18px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      background: #ccc;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Будешь моим валентином? 💘</h1>
+    <button id="yes" onclick="alert('УРАА 💖💖💖')">ДА</button>
+  </div>
+
+  <button id="no">нет</button>
+
+  <script>
+    const noBtn = document.getElementById('no');
+
+    function moveButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    noBtn.addEventListener('mouseenter', moveButton);
+    noBtn.addEventListener('click', moveButton);
+  </script>
+
+</body>
+</html>
